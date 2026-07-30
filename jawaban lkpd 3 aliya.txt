@@ -1,0 +1,37 @@
+B. KEGIATAN 1 - MEMAHAMI KONSEP
+1.	Pada tutorial, class HomePage/AboutPage/KontakPage yang dibangun bertahap (Tahap 4—6) masing-masing masih langsung extends Component, dan masing-masing menuliskan sendiri cara memanggil Navbar dan Footer di dalam render()-nya. Di bagian akhir tutorial (Latihan untuk Siswa, poin 4), diberikan tantangan agar dibuat class perantara baru bernama Page (extends Component) yang bertugas memanggil Navbar dan Footer secara otomatis di dalam method render()-nya, sehingga HomePage/AboutPage/KontakPage cukup extends Page dan hanya perlu mengisi method renderContent(). Jelaskan mengapa dengan pola baru ini (hierarki Component → Page → Halaman), class HomePage tidak perlu lagi menuliskan ulang cara memanggil Navbar dan Footer, padahal logic tersebut berada di class Page (1 tingkat di atas HomePage), bukan langsung di HomePage!
+
+Karna menggunakan extends
+2.	Tutorial menunjukkan bahwa method render() menghasilkan potongan HTML yang berbeda-beda untuk Navbar, Footer, HomePage, AboutPage, dan KontakPage — walau nama method-nya sama persis (render()). Konsep OOP apakah ini? Jelaskan definisinya!
+
+Inheritance & polymorphism karna method yang sama dapat menghasilkan perilaku berbeda, lalu pewarisan
+
+3.	Bahan Ajar memberi analogi interface seperti aturan pemain sepak bola yang wajib memakai sepatu, nomor punggung, dan seragam. JavaScript tidak memiliki keyword interface seperti Java — pola ini disimulasikan dengan class dasar yang method-nya melempar error jika tidak di-override, persis seperti method render() pada class Component yang sudah kalian buat di LKPD 2, dan seperti yang akan kalian pakai lagi pada class Page di kegiatan berikut. Apa maksud dari "class yang mengikuti pola interface wajib membuat method yang telah ditentukan"?
+Karna inheritance itu pewaris jadi turun temurun 
+
+C. KEGIATAN 2 - MENGAPLIKASI (PRAKTIK BERTAHAP, STRUKTUR FOLDER SEPERTI TUTORIAL)
+TAHAP 1
+Pertanyaan: HomePage tidak menuliskan method render() sama sekali, padahal method itu ada di 2 tingkat di atasnya (Page dan Component). Jelaskan mengapa HomePage tetap bisa menampilkan halaman lengkap dengan Navbar dan Footer saat dipanggil lewat router! (Hubungkan dengan hierarki Hewan → Kucing → Persia yang pernah kalian pelajari di Bahan Ajar — Component/Page/HomePage adalah pola yang sama persis.)
+
+Hewan itu component nya, kucing pagenya , Persia adalah homepagenya
+
+TAHAP 2
+Pertanyaan: ketiga object di atas sama-sama memanggil method render() yang sama persis (diwarisi dari class Page), tapi hasil HTML yang keluar berbeda-beda untuk tiap halaman. Mengapa ini disebut polymorphism? Bagian mana dari kode yang sebenarnya "berbeda" di tiap class?
+Mekanisme ini disebut polymorphism (polimorfisme) karena satu nama method yang sama (render()) dapat menghasilkan banyak bentuk perilaku yang berbeda, tergantung pada objek apa yang sedang memanggilnya. Secara harfiah, polymorphism berarti "banyak bentuk"
+
+TAHAP 3
+Pertanyaan: apa yang akan terjadi saat baris terakhir (ekskul.render()) dijalankan? Bandingkan dengan Java, di mana interface memaksa kesalahan seperti ini terdeteksi sejak kode dikompilasi (compile-time) — sedangkan pada pola Component/Page di JavaScript ini, error baru muncul saat method benar-benar dipanggil (run-time).
+Saat baris terakhir (ekskul.render()) dijalankan, program akan mengalami crash atau error runtime berupa TypeError (misalnya: TypeError: ekskul.render is not a function atau Cannot read properties of undefined).
+
+D. KEGIATAN 3 - PROYEK AKHIR MODUL (MEMBUAT MINI WEBSITE SEKOLAH)
+Tuliskan rancangan singkat (daftar halaman, component, dan rute/routes yang akan dibuat) sebelum mulai coding:
+membuat web.html, router.js, app.js, didalam folder pages ada AboutPage.js, HomePage,js, KontakPage.js. lalu didalam folder component ada Component.js, Footer.js, Navbar.js
+
+E. REFLEKSI 
+•	Bagian mana dari inheritance (Component → Page → Halaman), polymorphism (render()/renderContent()), pola interface, atau Router yang menurut kalian paling menantang? Mengapa?
+PALING menantang adalah kombinasi antara polymorphism dan alur kerja router
+
+•	Setelah membuat mini website sekolah yang punya beberapa halaman dan navigasi, seberapa siap kalian untuk melanjutkan ke Modul 2 (Pemrograman GUI dan Multimedia)? Apa yang perlu dipelajari ulang?
+tingkat kesiapan saya 40% karna saya belum paham dan mengerti 
+
+F. EVALUASI DIRI 

@@ -7,7 +7,7 @@ const active = this.props.activePage;
 const linkClass = (page) => (page === active ? "active" : "");
 return `
 <nav>
-<h2>SMK YADIKA SOREANG</h2>
+<h2>smk 4 iphone kupi</h2>
 <a class="${linkClass('home')}" href="#/home">Home</a> |
 <a class="${linkClass('about')}" href="#/about">About</a> |
 <a class="${linkClass('kontak')}" href="#/kontak">Kontak</a>

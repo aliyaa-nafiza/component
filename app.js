@@ -1,6 +1,5 @@
-import { Navbar } from "./components/navbar.js";
-import { Footer } from "./components/Footer.js";
-// Coba render Navbar saja dulu, anggap halaman yang aktif adalah "home"
-const navbar = new Navbar({ activePage: "home" }).render();
-const footer = new Footer().render();
-document.getElementById("app").innerHTML = navbar + footer;
+import { router } from "./router.js";
+// Jalankan router setiap kali hash di URL berubah (user klik menu)
+window.addEventListener("hashchange", router);
+// Jalankan router pertama kali saat halaman pertama dibuka
+window.addEventListener("DOMContentLoaded", router);
